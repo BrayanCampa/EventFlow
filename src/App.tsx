@@ -56,7 +56,7 @@ function AppContent() {
         <Header onToggleSidebar={() => setSidebarOpen(prev => !prev)} />
 
         {/* Dynamic View Content */}
-        <main className="flex-1 w-full pb-12">
+        <main id="main-content" role="main" tabIndex={-1} className="flex-1 w-full pb-12 outline-none">
           {renderActiveView()}
         </main>
       </div>

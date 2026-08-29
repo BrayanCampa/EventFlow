@@ -65,30 +65,35 @@ export const ActivityFeed: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-slate-400 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
+          <span className="text-xs font-mono text-slate-400 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800" role="status" aria-live="polite">
             {activities.length} events
           </span>
 
           <button
             onClick={clearActivities}
+            type="button"
+            aria-label="Clear all activity logs"
             title="Clear activity log"
-            className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-950 rounded-lg border border-transparent hover:border-slate-800 transition text-xs font-mono flex items-center gap-1 cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-950 rounded-lg border border-transparent hover:border-slate-800 transition text-xs font-mono flex items-center gap-1 cursor-pointer focus:outline-none focus:ring-1 focus:ring-rose-400"
           >
-            <Icons.Trash2 className="w-3.5 h-3.5" />
+            <Icons.Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Clear</span>
           </button>
         </div>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto py-3 no-scrollbar text-xs border-b border-slate-800/40 mb-3">
+      <section aria-label="Activity Categories" className="flex items-center gap-1.5 overflow-x-auto py-3 no-scrollbar text-xs border-b border-slate-800/40 mb-3" role="group">
         {CATEGORY_TABS.map((tab) => {
           const isActive = selectedCategory === tab.id;
           return (
             <button
               key={tab.id}
+              type="button"
+              aria-pressed={isActive}
+              aria-label={`Filter by ${tab.label}`}
               onClick={() => setSelectedCategory(tab.id)}
-              className={`px-3 py-1 rounded-lg font-mono text-xs transition-all duration-150 cursor-pointer ${
+              className={`px-3 py-1 rounded-lg font-mono text-xs transition-all duration-150 cursor-pointer focus:outline-none focus:ring-1 focus:ring-cyan-400 ${
                 isActive
                   ? 'bg-slate-800 text-white font-semibold border border-slate-700'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-950/60'
@@ -98,13 +103,13 @@ export const ActivityFeed: React.FC = () => {
             </button>
           );
         })}
-      </div>
+      </section>
 
       {/* Timeline Items List */}
-      <div className="flex-1 overflow-y-auto max-h-[480px] pr-1 space-y-3">
+      <div className="flex-1 overflow-y-auto max-h-[480px] pr-1 space-y-3" role="feed" aria-label="Live activities stream">
         {filteredActivities.length === 0 ? (
-          <div className="py-12 text-center text-slate-500 flex flex-col items-center justify-center font-sans">
-            <Icons.Activity className="w-6 h-6 text-slate-600 mb-2" />
+          <div className="py-12 text-center text-slate-500 flex flex-col items-center justify-center font-sans" role="status">
+            <Icons.Activity className="w-6 h-6 text-slate-600 mb-2" aria-hidden="true" />
             <p className="text-xs font-semibold text-slate-400">No events matching this criteria</p>
             <p className="text-[11px] text-slate-500 mt-0.5">
               {isLive ? 'Waiting for telemetry signals...' : 'Live feed is paused.'}
@@ -113,8 +118,9 @@ export const ActivityFeed: React.FC = () => {
         ) : (
           filteredActivities.map((event) => {
             return (
-              <div
+              <article
                 key={event.id}
+                aria-label={`Event: ${event.title}`}
                 className="group bg-slate-950/50 hover:bg-slate-950/90 border border-slate-800/70 hover:border-slate-700/80 rounded-xl p-3.5 transition-all duration-150"
               >
                 <div className="flex items-start gap-3">
@@ -188,7 +194,7 @@ export const ActivityFeed: React.FC = () => {
                     )}
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })
         )}

@@ -33,11 +33,11 @@ export const ArenaStatusWidget: React.FC = () => {
   };
 
   return (
-    <div className="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+    <section aria-label="PromptWars LLM Duel Arenas Status" className="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
       <div className="flex items-center justify-between pb-3.5 border-b border-slate-800/70 mb-4">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-300">
-            <Icons.Swords className="w-4 h-4" />
+            <Icons.Swords className="w-4 h-4" aria-hidden="true" />
           </div>
           <div>
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200">
@@ -49,7 +49,7 @@ export const ArenaStatusWidget: React.FC = () => {
           </div>
         </div>
 
-        <span className="text-[10px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
+        <span className="text-[10px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800" role="status">
           4 Nodes
         </span>
       </div>
@@ -58,6 +58,8 @@ export const ArenaStatusWidget: React.FC = () => {
         {arenas.map((arena) => (
           <div
             key={arena.id}
+            role="region"
+            aria-label={`${arena.name}: ${arena.status}`}
             className="p-3.5 bg-slate-950/60 rounded-xl border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between"
           >
             <div className="flex items-start justify-between gap-1.5 mb-2">
@@ -73,7 +75,7 @@ export const ArenaStatusWidget: React.FC = () => {
                   <span className="font-semibold text-indigo-300 truncate max-w-[45%]">
                     {arena.currentMatch.teamA}
                   </span>
-                  <span className="text-[10px] text-slate-600 uppercase px-1 font-semibold">
+                  <span className="text-[10px] text-slate-600 uppercase px-1 font-semibold" aria-hidden="true">
                     vs
                   </span>
                   <span className="font-semibold text-cyan-300 truncate max-w-[45%] text-right">
@@ -96,6 +98,6 @@ export const ArenaStatusWidget: React.FC = () => {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };

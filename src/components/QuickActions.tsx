@@ -59,8 +59,10 @@ export const QuickActions: React.FC = () => {
           return (
             <button
               key={action.id}
+              type="button"
+              aria-label={`Execute action: ${action.title}`}
               onClick={() => handleClick(action.id)}
-              className={`group text-left p-4 rounded-xl border transition-all duration-150 flex flex-col justify-between cursor-pointer bg-slate-950/60 hover:bg-slate-950/90 border-slate-800/80 hover:border-slate-700 ${
+              className={`group text-left p-4 rounded-xl border transition-all duration-150 flex flex-col justify-between cursor-pointer bg-slate-950/60 hover:bg-slate-950/90 border-slate-800/80 hover:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
                 isTriggered ? 'border-slate-500 scale-[0.99]' : ''
               }`}
             >
@@ -87,7 +89,7 @@ export const QuickActions: React.FC = () => {
               <div className="mt-4 pt-3 border-t border-slate-900 flex items-center justify-between text-xs font-mono text-slate-400">
                 <span className="text-slate-300 group-hover:text-white flex items-center gap-1 font-semibold">
                   {isTriggered ? 'Dispatched' : 'Execute'}
-                  <Icons.ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  <Icons.ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
                 {action.shortcut && (
                   <span className="bg-slate-900 border border-slate-800 px-1.5 py-0.5 rounded text-slate-500 text-[10px]">

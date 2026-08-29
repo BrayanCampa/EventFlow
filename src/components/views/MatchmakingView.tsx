@@ -29,19 +29,23 @@ export const MatchmakingView: React.FC = () => {
 
         <button
           onClick={() => openModal('match')}
-          className="flex items-center gap-2 px-4 py-2 text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg shadow-[0_0_15px_rgba(6,182,212,0.3)] transition cursor-pointer"
+          type="button"
+          aria-label="Deploy a new prompt combat duel in an arena"
+          className="flex items-center gap-2 px-4 py-2 text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg shadow-[0_0_15px_rgba(6,182,212,0.3)] transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-300"
         >
-          <Icons.Swords className="w-4 h-4" />
+          <Icons.Swords className="w-4 h-4" aria-hidden="true" />
           Deploy New Duel
         </button>
       </div>
 
       {/* Arena Slots Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section aria-label="Active Combat Arena Slots" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {arenas.map((arena) => (
           <div
             key={arena.id}
             className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between"
+            role="region"
+            aria-label={`${arena.name} - ${arena.status}`}
           >
             <div>
               <div className="flex items-center justify-between mb-2">
@@ -58,7 +62,7 @@ export const MatchmakingView: React.FC = () => {
                   <div className="text-xs font-bold text-indigo-300 truncate">
                     {arena.currentMatch.teamA}
                   </div>
-                  <div className="text-[10px] text-slate-500 font-bold">VS</div>
+                  <div className="text-[10px] text-slate-500 font-bold" aria-hidden="true">VS</div>
                   <div className="text-xs font-bold text-cyan-300 truncate">
                     {arena.currentMatch.teamB}
                   </div>
@@ -76,33 +80,33 @@ export const MatchmakingView: React.FC = () => {
             </div>
           </div>
         ))}
-      </div>
+      </section>
 
       {/* Matches Roster Table */}
-      <div className="bg-slate-900/90 rounded-2xl border border-slate-800 p-5 shadow-lg">
+      <section aria-label="Live Battle Registry Table" className="bg-slate-900/90 rounded-2xl border border-slate-800 p-5 shadow-lg">
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
-            <Icons.Swords className="w-4 h-4 text-cyan-400" />
+            <Icons.Swords className="w-4 h-4 text-cyan-400" aria-hidden="true" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200">
               Live Battle Registry ({matches.length})
             </h3>
           </div>
-          <div className="flex gap-2 text-[10px]">
+          <div className="flex gap-2 text-[10px]" aria-live="polite">
             <span className="text-cyan-400">{activeCount} In Combat</span>
-            <span className="text-slate-600">•</span>
+            <span className="text-slate-600" aria-hidden="true">•</span>
             <span className="text-emerald-400">{completedCount} Completed</span>
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full text-left text-xs" aria-label="Matchmaking and live battle registry">
             <thead className="bg-slate-950/80 text-[10px] uppercase text-slate-400 border-b border-slate-800">
               <tr>
-                <th className="py-3 px-4">Arena & Match</th>
-                <th className="py-3 px-4">Duel Category</th>
-                <th className="py-3 px-4">Combatants</th>
-                <th className="py-3 px-4">Result / Score</th>
-                <th className="py-3 px-4 text-right">Status</th>
+                <th scope="col" className="py-3 px-4">Arena & Match</th>
+                <th scope="col" className="py-3 px-4">Duel Category</th>
+                <th scope="col" className="py-3 px-4">Combatants</th>
+                <th scope="col" className="py-3 px-4">Result / Score</th>
+                <th scope="col" className="py-3 px-4 text-right">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/60 font-sans">
@@ -120,7 +124,7 @@ export const MatchmakingView: React.FC = () => {
                   <td className="py-3 px-4 font-mono">
                     <div className="flex items-center gap-1.5 text-xs font-bold">
                       <span className="text-indigo-300">{m.teamA}</span>
-                      <span className="text-[9px] text-slate-500 font-normal">vs</span>
+                      <span className="text-[9px] text-slate-500 font-normal" aria-hidden="true">vs</span>
                       <span className="text-cyan-300">{m.teamB}</span>
                     </div>
                   </td>
@@ -151,7 +155,7 @@ export const MatchmakingView: React.FC = () => {
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

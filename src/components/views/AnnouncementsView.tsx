@@ -31,20 +31,24 @@ export const AnnouncementsView: React.FC = () => {
 
         <button
           onClick={() => openModal('announcement')}
-          className="flex items-center gap-2 px-4 py-2 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg shadow-[0_0_15px_rgba(245,158,11,0.3)] transition cursor-pointer"
+          type="button"
+          aria-label="Dispatch a new global broadcast"
+          className="flex items-center gap-2 px-4 py-2 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg shadow-[0_0_15px_rgba(245,158,11,0.3)] transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300"
         >
-          <Icons.Megaphone className="w-4 h-4" />
+          <Icons.Megaphone className="w-4 h-4" aria-hidden="true" />
           Dispatch Broadcast
         </button>
       </div>
 
       {/* Priority Filter Bar */}
-      <div className="flex items-center gap-2 p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+      <section aria-label="Filter Announcements by Priority" className="flex items-center gap-2 p-3 bg-slate-900/80 rounded-xl border border-slate-800" role="group">
         {(['all', 'urgent', 'high', 'normal'] as const).map((tab) => (
           <button
             key={tab}
+            type="button"
+            aria-pressed={priorityFilter === tab}
             onClick={() => setPriorityFilter(tab)}
-            className={`px-3 py-1 text-[10px] uppercase font-bold tracking-wider rounded-lg border transition ${
+            className={`px-3 py-1 text-[10px] uppercase font-bold tracking-wider rounded-lg border transition focus:outline-none focus:ring-1 focus:ring-amber-400 ${
               priorityFilter === tab
                 ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-[0_0_10px_rgba(245,158,11,0.15)]'
                 : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
@@ -53,74 +57,81 @@ export const AnnouncementsView: React.FC = () => {
             {tab === 'all' ? 'All Alerts' : tab}
           </button>
         ))}
-      </div>
+      </section>
 
       {/* Announcements Stream */}
-      <div className="space-y-3">
-        {filtered.map((ann) => {
-          const getTheme = () => {
-            if (ann.priority === 'urgent') {
+      <section aria-label="Announcements Feed" className="space-y-3" role="feed">
+        {filtered.length === 0 ? (
+          <div className="p-8 text-center text-slate-500 bg-slate-900/40 rounded-xl border border-slate-800" role="status">
+            No announcements found for this filter criteria.
+          </div>
+        ) : (
+          filtered.map((ann) => {
+            const getTheme = () => {
+              if (ann.priority === 'urgent') {
+                return {
+                  border: 'border-rose-500/40 bg-rose-950/20',
+                  badge: 'bg-rose-950 text-rose-300 border-rose-500/40',
+                  icon: <Icons.AlertTriangle className="w-4 h-4 text-rose-400" aria-hidden="true" />,
+                };
+              }
+              if (ann.priority === 'high') {
+                return {
+                  border: 'border-amber-500/40 bg-amber-950/20',
+                  badge: 'bg-amber-950 text-amber-300 border-amber-500/40',
+                  icon: <Icons.Megaphone className="w-4 h-4 text-amber-400" aria-hidden="true" />,
+                };
+              }
               return {
-                border: 'border-rose-500/40 bg-rose-950/20',
-                badge: 'bg-rose-950 text-rose-300 border-rose-500/40',
-                icon: <Icons.AlertTriangle className="w-4 h-4 text-rose-400" />,
+                border: 'border-slate-800 bg-slate-900/80',
+                badge: 'bg-slate-950 text-slate-400 border-slate-800',
+                icon: <Icons.Zap className="w-4 h-4 text-cyan-400" aria-hidden="true" />,
               };
-            }
-            if (ann.priority === 'high') {
-              return {
-                border: 'border-amber-500/40 bg-amber-950/20',
-                badge: 'bg-amber-950 text-amber-300 border-amber-500/40',
-                icon: <Icons.Megaphone className="w-4 h-4 text-amber-400" />,
-              };
-            }
-            return {
-              border: 'border-slate-800 bg-slate-900/80',
-              badge: 'bg-slate-950 text-slate-400 border-slate-800',
-              icon: <Icons.Zap className="w-4 h-4 text-cyan-400" />,
             };
-          };
 
-          const theme = getTheme();
+            const theme = getTheme();
 
-          return (
-            <div
-              key={ann.id}
-              className={`p-4 rounded-xl border ${theme.border} transition-all duration-200`}
-            >
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-slate-950 border border-slate-800">
-                    {theme.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-white font-mono">
-                      {ann.title}
-                    </h3>
-                    <div className="flex items-center gap-2 text-[10px] text-slate-400 font-sans mt-0.5">
-                      <span>Sender: <strong className="text-slate-200">{ann.author}</strong></span>
-                      <span>•</span>
-                      <span>Target: <strong className="text-indigo-300 uppercase">{ann.target}</strong></span>
+            return (
+              <article
+                key={ann.id}
+                className={`p-4 rounded-xl border ${theme.border} transition-all duration-200`}
+                aria-label={`Announcement: ${ann.title}`}
+              >
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-slate-950 border border-slate-800">
+                      {theme.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-white font-mono">
+                        {ann.title}
+                      </h3>
+                      <div className="flex items-center gap-2 text-[10px] text-slate-400 font-sans mt-0.5">
+                        <span>Sender: <strong className="text-slate-200">{ann.author}</strong></span>
+                        <span aria-hidden="true">•</span>
+                        <span>Target: <strong className="text-indigo-300 uppercase">{ann.target}</strong></span>
+                      </div>
                     </div>
                   </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded border ${theme.badge}`}>
+                      {ann.priority}
+                    </span>
+                    <span className="text-[10px] text-slate-500">
+                      {ann.timestamp}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded border ${theme.badge}`}>
-                    {ann.priority}
-                  </span>
-                  <span className="text-[10px] text-slate-500">
-                    {ann.timestamp}
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-xs text-slate-300 leading-relaxed font-sans pl-11">
-                {ann.message}
-              </p>
-            </div>
-          );
-        })}
-      </div>
+                <p className="text-xs text-slate-300 leading-relaxed font-sans pl-11">
+                  {ann.message}
+                </p>
+              </article>
+            );
+          })
+        )}
+      </section>
     </div>
   );
 };

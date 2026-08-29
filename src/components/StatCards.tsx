@@ -61,8 +61,9 @@ export const StatCards: React.FC = () => {
         const theme = getAccentTheme(metric.accentColor);
 
         return (
-          <div
+          <article
             key={metric.id}
+            aria-label={`${metric.label}: ${metric.value}`}
             className="group bg-slate-900/80 hover:bg-slate-900 border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 shadow-sm"
           >
             {/* Header: Label & Minimal Icon */}
@@ -84,7 +85,7 @@ export const StatCards: React.FC = () => {
                 <span
                   className={`inline-flex items-center gap-1 text-[11px] font-mono font-semibold px-2 py-0.5 rounded-md border ${theme.badge}`}
                 >
-                  <Icons.ArrowUpRight className="w-3 h-3" />
+                  <Icons.ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                   {metric.change}
                 </span>
               </div>
@@ -101,7 +102,14 @@ export const StatCards: React.FC = () => {
                   <span className="text-slate-500">Progress</span>
                   <span className="text-slate-200 font-semibold">{metric.progress}%</span>
                 </div>
-                <div className="w-full h-1 bg-slate-950 rounded-full overflow-hidden">
+                <div
+                  className="w-full h-1 bg-slate-950 rounded-full overflow-hidden"
+                  role="progressbar"
+                  aria-label={`${metric.label} Progress`}
+                  aria-valuenow={metric.progress}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${theme.progress}`}
                     style={{ width: `${Math.min(100, metric.progress)}%` }}
@@ -109,7 +117,7 @@ export const StatCards: React.FC = () => {
                 </div>
               </div>
             )}
-          </div>
+          </article>
         );
       })}
     </div>
